@@ -174,3 +174,32 @@ export const messages = pgTable('messages', {
   content: text('content').notNull(),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
+
+// Friends/Connections system
+export const friends = pgTable('friends', {
+  id: text('id').primaryKey(),
+  userId: text('userId').notNull(),
+  friendId: text('friendId').notNull(),
+  status: text('status').default('pending'), // 'pending', 'accepted', 'blocked'
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+// Direct messaging conversations
+export const conversations = pgTable('conversations', {
+  id: text('id').primaryKey(),
+  participant1Id: text('participant1Id').notNull(),
+  participant2Id: text('participant2Id').notNull(),
+  lastMessageAt: timestamp('lastMessageAt').notNull().defaultNow(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+})
+
+// Chat messages
+export const chatMessages = pgTable('chatMessages', {
+  id: text('id').primaryKey(),
+  conversationId: text('conversationId').notNull(),
+  userId: text('userId').notNull(),
+  content: text('content').notNull(),
+  isRead: boolean('isRead').notNull().default(false),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+})

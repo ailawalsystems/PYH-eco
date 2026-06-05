@@ -8,6 +8,20 @@
       "when": 1780638855788,
       "tag": "0000_good_doctor_octopus",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780641775425,
+      "tag": "0001_swift_arclight",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1780642056347,
+      "tag": "0002_salty_piledriver",
+      "breakpoints": true
     }
   ]
 }
